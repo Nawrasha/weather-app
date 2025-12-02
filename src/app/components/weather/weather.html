@@ -1,0 +1,143 @@
+<div class="container">
+    <div class="input-container">
+            <input 
+            type="text"
+            placeholder="Enter a city here"
+            [(ngModel)]="city"
+            name="city"
+            required
+
+            (keyup.enter)="searchWeather()"
+            />
+    </div>
+
+    <div *ngIf="!weather" class="welcome-message">
+    <h1>Welcome to My Weather App</h1>
+    <p>Type any city and discover the current weather around the world</p>
+    </div>
+
+
+    <div class="section1">
+
+        <div class="location" *ngIf="weather">
+        <h2 class="city">{{ weather.name }}</h2>
+
+        <p class="date">
+            {{ formatDate(weather.dt) }}
+        </p>
+
+            <div class="weather-container">
+                <div class="weather-item" *ngFor="let item of weather?.weather">
+                    <p class="emoji">
+                        <img src="https://openweathermap.org/img/wn/{{item.icon}}@2x.png" alt="weather icon" />
+                    </p>
+                    <p class="description" >
+                        {{ item.description | titlecase }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="temperature" *ngIf="weather">
+        <p class="main-temp">
+            {{ weather.main.temp | number:'1.0-0' }}°C
+        </p>
+
+        <p class="min-max-temp">
+            Max: {{ weather.main.temp_max | number:'1.0-0' }}°C / 
+            Min: {{ weather.main.temp_min | number:'1.0-0' }}°C
+        </p>
+        </div>       
+    </div>
+
+
+
+    <div class="section2" *ngIf="weather">
+    <div class="info-line">
+        <!-- Humidity -->
+        <div class="info-block">
+        <span class="label">Humidity</span>
+        <span class="emoji">💧</span>
+        <span class="value">{{ weather.main.humidity }}%</span>
+        </div>
+
+        <!-- Wind -->
+        <div class="info-block">
+        <span class="label">Wind</span>
+        <span class="emoji">🌪️</span>
+        <span class="value">{{ weather.wind.speed }} km/h</span>
+        </div>
+
+        <!-- Feels like -->
+        <div class="info-block">
+        <span class="label">Feels like</span>
+        <span class="emoji">🌡️</span>
+        <span class="value">{{ weather.main.feels_like | number:'1.0-0' }}°C</span>
+        </div>
+
+        <!-- Pressure -->
+        <div class="info-block">
+        <span class="label">Pressure</span>
+        <span class="emoji">🧭</span>
+        <span class="value">{{ weather.main.pressure }} hPa</span>
+        </div>
+
+        <!-- Sunrise -->
+        <div class="info-block">
+        <span class="label">Sunrise</span>
+        <span class="emoji">🌅</span>
+        <span class="value">{{ formatTime(weather.sys.sunrise) }}</span>
+        </div>
+
+        <!-- Sunset -->
+        <div class="info-block">
+        <span class="label">Sunset</span>
+        <span class="emoji">🌇</span>
+        <span class="value">{{ formatTime(weather.sys.sunset) }}</span>
+        </div>
+    </div>
+    </div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <div class="container">
+  <h1>Weather App</h1>
+
+  <form (ngSubmit)="searchWeather()">
+    <input 
+      type="text"
+      placeholder="Enter city..."
+      [(ngModel)]="city"
+      name="city"
+      required
+    />
+    <button>Search</button>
+  </form>
+
+  <div class="card" *ngIf="weather" >
+    <h2>{{ weather.name }} {{ getWeatherEmoji(weather.weather[0].description) }}</h2>
+    <p><strong>Temperature:</strong> {{ weather.main.temp }}°C</p>
+    <p><strong>Humidity:</strong> {{ weather.main.humidity }}%</p>
+    <p><strong>Description:</strong> {{ weather.weather[0].description | titlecase }}</p>
+  </div>
+</div> -->
